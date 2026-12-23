@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI LIFE 3D</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111; color: #fff; overflow: hidden; }
+    #ui {
+      position: fixed; bottom: 12px; left: 12px; right: 12px;
+      background: rgba(20, 20, 28, 0.92); border: 1px solid #333;
+      border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    #log { max-height: 110px; overflow-y: auto; font-size: 14px; line-height: 1.5; }
+    .row { display: flex; gap: 6px; }
+    input { flex: 1; padding: 8px 10px; border-radius: 8px; border: 1px solid #444; background: #1b1b24; color: #fff; }
+    button { padding: 8px 14px; border-radius: 8px; border: 0; background: #3b82f6; color: #fff; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div id="ui">
+    <div id="log"></div>
+    <div class="row">
+      <input id="msg" placeholder="اكتب شيئاً للشخصية..." />
+      <button onclick="sendMsg()">إرسال</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x181c26);
+
+    const camera = new THREE.PerspectiveCamera
